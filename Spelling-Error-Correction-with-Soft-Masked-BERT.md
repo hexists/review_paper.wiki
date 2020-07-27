@@ -39,6 +39,14 @@ Soft-Masked BERT
 - a correction net- work based on BERT.: Bi-GRU network 
 - The soft-masked embedding at each position is then inputted into the correction network. The correction network conducts error correction using BERT. 
 
+The contributions of this work
+(1) proposal of the novel neural architecture Soft-Masked BERT for the CSC problem
+(2) empirical verifica- tion of the effectiveness of Soft-Masked BERT.
+
+
+Soft-Masked BERT
+a detection network based on Bi-GRU and a correction network based on BERT.
+
 
 
 
