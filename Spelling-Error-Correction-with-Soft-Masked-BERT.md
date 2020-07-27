@@ -1,3 +1,2 @@
-Spelling Error Correction with Soft-Masked BERT
+[Spelling Error Correction with Soft-Masked BERT](https://www.aclweb.org/anthology/2020.acl-main.82.pdf)
 -----
-[link](https://www.aclweb.org/anthology/2020.acl-main.82.pdf)
