@@ -114,7 +114,7 @@ wd, bd: parameters
 
 ![Fig1](https://github.com/hexists/review_paper/blob/master/imgs/SMBERT_notation2_4.png)
 
-soft masking  
+soft masking e′i
 ![Fig1](https://github.com/hexists/review_paper/blob/master/imgs/SMBERT_notation5.png)
 
 ei: input embedding  
@@ -123,9 +123,15 @@ error is high, close to emask
 
 ### Correction Network
 
+sequential multi-class labeling model based on BERT
+
+input: sequence of soft-masked embeddings E′ = (e′1, e′2, ···, e′n)
+output: sequence of characters Y =(y1, y2, ···, yn)
 
 
-### Learing
+
+
+### Learning
 
 ## Experimental Results
 
