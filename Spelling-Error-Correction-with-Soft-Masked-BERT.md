@@ -170,11 +170,63 @@ The two functions are linearly combined as the overall objective in learning.
 ## Experimental Results
 
 ### Datasets
+
+SIGHAN dataset 사용: small dataset, 1,100 texts and 461 types of errors (characters)  
+추가로, News Title에서 추출한 데이터 생성, The dataset contains 15,730 texts. There are 5,423 texts containing er- rors, in 3,441 types.  
+
+automatically generate a dataset, 500만 뉴스 타이틀 수집 후 동음에 대한 confusion matrix 생성, 텍스트의 15%를 다른 문자로 교체해서 오류 생성(80%는 동음이 있는 문자, 20%는 임의의 문자)  
+중국어 오류의 80%는 homophonous characters의 오류이기 때문에
+
 ### Baselines
+
+NTOU is a method of using an n-gram model and a rule-based classifier  
+NCTU-NTUT is a method of utilizing word vec- tors and conditional random field   
+HanSpeller++ is an unified framework em- ploying a hidden Markov model to generate can- didates and a filter to re-rank candidates  
+Hybrid uses a BiLSTM-based model trained on a generated dataset  
+Confusionset is a Seq2Seq model consisting of a pointer network and copy mechanism  
+FASPell adopts a Seq2Seq model for CSC employing BERT as a denoising auto- encoder and a decoder  
+BERT- Pretrain is the method of using a pre-trained BERT  
+BERT-Finetune is the method of using a fine-tuned BERT  
+
 ### Experiment Setting
+
+We evaluated the accuracy of a method in both detection and correction.  
+correction is more difficult than detection  
+
+The pre-trained BERT model utilized in the experiments is the one provided at https://github.com/huggingface/transformers.
+we first fine-tuned the model with the 5 million training examples and then contin- ued the fine-tuning with the training examples in SIGHAN. 
+
 ### Main Results
+
+![Table2](https://github.com/hexists/review_paper/blob/master/imgs/SMBERT_Table2.png)
+
+Particularly, on News Title, Soft-Masked BERT performs much better than the baselines in terms of all measures.  
+The best results for recall of correction level on the News Title dataset are greater than 54%, which means more than 54% errors will be found and correction level precision are better than 55%.  
+
+HanSpeller++ achieves the highest precision on SIGHAN, apparently because it can eliminate false detections with its large number of manually- crafted rules and features. the method has high cost in development and may also have difficulties in generalization and adaptation.
+
+BERT-Pretrain performs fairly poorly. The re- sults indicate that BERT without fine-tuning (i.e., BERT-Pretrain) would not work 
+
+The results suggest that error detection is important for the utilization of BERT in CSC and soft masking is really an effective means.
+
 ### Effect of Hyper Parameter
+
+![Table3](https://github.com/hexists/review_paper/blob/master/imgs/SMBERT_Table3.png)
+
+the more train- ing data is utilized the higher performance can be achieved.  
+One can also observe that Soft-Masked BERT is consistently superior to BERT-Finetune.  
+
+![Table5](https://github.com/hexists/review_paper/blob/master/imgs/SMBERT_Table5.png)
+
+A larger λ value means a higher weight on error correction.  
+The highest F1 score is obtained when λ is 0.8. That means that a good compromise between detection and correction is reached.  
+
 ### Ablation Study
+
+![Table4](https://github.com/hexists/review_paper/blob/master/imgs/SMBERT_Table4.png)
+
+We can see that all the major components of Soft-Masked BERT are necessary for achieving high performance.
+
 ### Discussions
 
 ## Related Work
