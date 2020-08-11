@@ -10,7 +10,7 @@ Spelling Error Correction은 search, OCR, essay scoring 등 많은 NLP Applicati
 Spelling Error Correction은 매우 도전적인 과제인데, human-level language understanding ability를 필요로 하기 때문입니다.  
 2개의 도전 과제를 Table1을 통해 살펴봅니다.    
 
-![Table1](imgs/SMBert_table1.png)
+![Table1](https://github.com/hexists/review_paper/blob/master/imgs/SMBert_table1.png)
 
 1) **world knowledge**  
    (world knowledge is needed for spelling error correction.)
@@ -55,7 +55,7 @@ error detection이 충분히 높지 않아, error를 더 찾을 수 있다면 ri
 - a detection network: Bi-GRU network, predicts the probability that the character is an error at each position. 
 - a correction network: similar to solely using BERT.
 
-## Contribuition
+## Contributions
 
 1. proposal of the novel neural architecture Soft-Masked BERT for the CSC problem
 2. empirical verification of the effectiveness of Soft-Masked BERT.
@@ -64,7 +64,57 @@ error detection이 충분히 높지 않아, error를 더 찾을 수 있다면 ri
 
 ### Problem and Motivation
 
+n개의 문자 혹은 단어 X가 주어졌을 때, 같은 길이의 Y로 변환하는 문제
 
+X = (x1, x2, ···, xn) => Y = (y1, y2, ···, yn)
+
+sequential labeling problem, 아주 적은 수의 문자만 치환되고 대부분은 복사됩니다.
+error detection에 충분하지 않는 15%만 masked된 pre-training BERT model을 학습하게 됩니다.
+
+### Model
+
+![Fig1](https://github.com/hexists/review_paper/blob/master/imgs/SMBERT_Fig1.png)
+
+- Detection Network: 에러 확률 예측
+- soft masking: 예측 결과를 전달(Detection Network => Correction Network)
+- Correction Network: 에러 교정 확률 예측
+
+- Flow
+  - embedding: input sentence => input embedding
+  - Detection Network
+    - input: sequence of embeddings
+    - output: probabilities of error for sequence of characters
+  - Soft Masking
+    - weighted sum of the input embeddings
+    - [MASK] embeddings weighted by the error probabilities
+  - Correction Network
+    - input: soft-masked embeddings
+    - outputs: the probabilities of error corrections
+    - BERT model whose final layer consists of a softmax function for all characters.
+  - residual connection between the input embeddings and the embeddings at the final layer.
+
+
+
+### Detection Network
+
+
+
+### Correction Network
+### Learing
+
+## Experimental Results
+
+### Datasets
+### Baselines
+### Experiment Setting
+### Main Results
+### Effect of Hyper Parameter
+### Ablation Study
+### Discussions
+
+## Related Work
+
+## Conclusion
 
 ## References
 - [bytedance](https://ailab.bytedance.com/)
