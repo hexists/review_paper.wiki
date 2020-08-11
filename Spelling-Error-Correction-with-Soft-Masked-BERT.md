@@ -229,9 +229,9 @@ We can see that all the major components of Soft-Masked BERT are necessary for a
 
 ### Discussions
 
-## Related Work
+We observed that Soft-Masked BERT is able to make more effective use of global context informa- tion than BERT-Finetune. 
 
-## Conclusion
+We also found that there are two major types of errors in almost all methods including Soft-Masked BERT, which affect the performances. For statis- tics of errors, we sampled 100 errors from test set. We found that 67% of errors require strong reason- ing ability, 11% of errors are due to lack of world knowledge, and the remaining 22% of errors have no significant type.
 
 ## References
 - [bytedance](https://ailab.bytedance.com/)
