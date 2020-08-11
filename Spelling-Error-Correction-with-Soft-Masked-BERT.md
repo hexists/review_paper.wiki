@@ -93,13 +93,38 @@ error detection에 충분하지 않는 15%만 masked된 pre-training BERT model�
     - BERT model whose final layer consists of a softmax function for all characters.
   - residual connection between the input embeddings and the embeddings at the final layer.
 
-
-
 ### Detection Network
 
+sequential binary labeling model
+- input: the sequence of embeddings E = (e1, e2, ···, en), where ei denotes the embedding of character xi
+  - ei: sum of the word embedding, position embedding, segment embedding of the character
+- output: sequence of labels G = (g1,g2, ···, gn), where gi denotes the label of the i character
+  - 1 means: incorrect
+  - 0 means: correct
+  - probability pi, likelihood of being 1
+  - The higher pi is the more likely the character is incorrect. (오류 발생 확률)
+- Bi-GRU network 사용
 
+![Fig1](https://github.com/hexists/review_paper/blob/master/imgs/SMBERT_notation1.png)
+
+Pd(gi = 1|X): conditional probability  
+시그마: sigmoid function  
+hdi: hidden state of Bi-GRU  
+wd, bd: parameters  
+
+![Fig1](https://github.com/hexists/review_paper/blob/master/imgs/SMBERT_notation2_4.png)
+
+soft masking  
+![Fig1](https://github.com/hexists/review_paper/blob/master/imgs/SMBERT_notation5.png)
+
+ei: input embedding  
+emask: mask embedding
+error is high, close to emask
 
 ### Correction Network
+
+
+
 ### Learing
 
 ## Experimental Results
