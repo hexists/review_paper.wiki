@@ -22,7 +22,7 @@ Spelling Error Correction은 매우 도전적인 과제인데, human-level langu
 2) **inference**  
    (sometimes inference is also required.)
 
-  두번째 문장에서 4번째 글자인 "生(생)"의 오타인 "胜(승)"은 실제로는 "求(胜)欲 (desire to win)"으로 더 많이 쓰입니다.  
+  두번째 문장에서 4번째 글자인 "生(생)"의 오타인 "胜(승)"은 실제로는 "求(胜)欲 (desire to win)"으로 더 많이 쓰이지만, 여기서는 求生欲 (desire to survive)가 맞는 표현입니다.
   (In fact, 胜 and the surrounding characters form a new valid word 求胜欲 (desire to win), rather than the intended word 求生欲 (desire to survive).)
 
 ## Related Works
