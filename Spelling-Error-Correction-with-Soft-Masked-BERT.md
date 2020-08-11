@@ -68,7 +68,7 @@ n개의 문자 혹은 단어 X가 주어졌을 때, 같은 길이의 Y로 변환
 
 X = (x1, x2, ···, xn) => Y = (y1, y2, ···, yn)
 
-sequential labeling problem, 아주 적은 수의 문자만 치환되고 대부분은 복사됩니다.
+sequential labeling problem, 아주 적은 수의 문자만 치환되고 대부분은 복사됩니다.  
 error detection에 충분하지 않는 15%만 masked된 pre-training BERT model을 학습하게 됩니다.
 
 ### Model
@@ -112,10 +112,10 @@ Pd(gi = 1|X): conditional probability
 hdi: hidden state of Bi-GRU  
 wd, bd: parameters  
 
-![Fig1](https://github.com/hexists/review_paper/blob/master/imgs/SMBERT_notation2_4.png)
+![Fig2_4](https://github.com/hexists/review_paper/blob/master/imgs/SMBERT_notation2_4.png)
 
 soft masking e′i  
-![Fig1](https://github.com/hexists/review_paper/blob/master/imgs/SMBERT_notation5.png)
+![Fig5](https://github.com/hexists/review_paper/blob/master/imgs/SMBERT_notation5.png)
 
 ei: input embedding  
 emask: mask embedding
@@ -128,10 +128,44 @@ sequential multi-class labeling model based on BERT
 input: sequence of soft-masked embeddings E′ = (e′1, e′2, ···, e′n)
 output: sequence of characters Y =(y1, y2, ···, yn)
 
+BERT consists of a stack of 12 identical blocks taking the entire sequence as input.  
 
+![Fig6_8](https://github.com/hexists/review_paper/blob/master/imgs/SMBERT_notation6_8.png)
 
+Q, K, V: same matrices, input sequences or output of the previous block
+MultiHead: multi-head self-attention
+Attention: self-attention
+FNN: feed-forward network
+WO, WiQ, WiK, WiV , W1, W2, b1, b2: parameters
+the sequence of hidden states at the final layer of BERT: Hc = (hc1,hc2,··· ,hcn)
+
+For each character of the sequence, the probabil- ity of error correction is defined as  
+![Fig9](https://github.com/hexists/review_paper/blob/master/imgs/SMBERT_notation9.png)
+
+hi denotes the hidden state, W and b are parameters. 
+Here the hidden state hi is obtained by linear combination with the residual connection,
+
+![Fig10](https://github.com/hexists/review_paper/blob/master/imgs/SMBERT_notation10.png)
 
 ### Learning
+
+pre-trained BERT + training(origin sequence to corrected sequence)  
+{(X1,Y1),(X2,Y2),...,(XN,YN)}
+
+way to create the training data
+repeatedly generate a sequence Xi containing errors given a sequence Yi without an error, using a confusion table, where i = 1, 2, ···, N.
+
+objective function
+
+![Fig11_12](https://github.com/hexists/review_paper/blob/master/imgs/SMBERT_notation11_12.png)
+
+Ld: for training of the detection network
+Lc: for training of the correction network
+
+The two functions are linearly combined as the overall objective in learning.
+
+![Fig13](https://github.com/hexists/review_paper/blob/master/imgs/SMBERT_notation13.png)
+
 
 ## Experimental Results
 
