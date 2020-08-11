@@ -114,7 +114,7 @@ wd, bd: parameters
 
 ![Fig1](https://github.com/hexists/review_paper/blob/master/imgs/SMBERT_notation2_4.png)
 
-soft masking e′i
+soft masking e′i  
 ![Fig1](https://github.com/hexists/review_paper/blob/master/imgs/SMBERT_notation5.png)
 
 ei: input embedding  
