@@ -1,55 +1,70 @@
 [Spelling Error Correction with Soft-Masked BERT](https://www.aclweb.org/anthology/2020.acl-main.82.pdf)
 -----
 
-일단, 버트는 mask로 인해 error detection에 좋지 않다고 함
-그래서, soft-masking 기술을 제안한다고 함
+Spelling Error Correction과 관련된 논문을 공유 받아 정리합니다. 주로 하는 업무가 Correction인데, 그동안 너무 소홀했던 건 아닌지 반성과 함께 논문 내용을 정리했습니다. BERT를 Correction에서 사용하기 위해 pre-trained model의 근본적인 문제를 Soft Masked라는 개념으로 해결한 부분이 이 논문의 contribution 입니다.
 
-Chinese spelling error correction (CSC) at character-level << 이걸 고려한다고 하고
+## 1. Introduction
 
-There are at least two challenges here, 두개의 도전 과제가 있는데 + table1 참고
+Spelling Error Correction은 search, OCR, essay scoring 등 많은 NLP Application에서 중요합니다.  
+본 논문에서는 **Chinese spelling error correction (CSC) at character-level**을 다룹니다.  
+Spelling Error Correction은 매우 도전적인 과제인데, human-level language understanding ability를 필요로 하기 때문입니다.  
+2개의 도전 과제를 Table1을 통해 살펴봅니다.    
 
->> table1 들어갈 자리
+![Table1](imgs/SMBert_table1.png)
 
+1) **world knowledge**  
+   (world knowledge is needed for spelling error correction.)
+  첫번째 문장에서 "字(자)"의 오타인 "子(자)"는 사람이라면 world knowledge를 통해 교정할 수 있습니다.  
+  ```
+  金子塔: golden tower, 金字塔: pyramid
+  ```
 
-1) world knowledge is needed for spelling error correction.
-金子塔: golden tower, 金字塔: pyramid
+2) **inference**  
+   (sometimes inference is also required.)
 
-사람은 이런 경우에 world knowledge를 통해 교정할 수 있다.
+  두번째 문장에서 4번째 글자인 "生(생)"의 오타인 "胜(승)"은 실제로는 "求(胜)欲 (desire to win)"으로 더 많이 쓰입니다.  
+  (In fact, 胜 and the surrounding characters form a new valid word 求胜欲 (desire to win), rather than the intended word 求生欲 (desire to survive).)
 
-2) sometimes inference is also required.
-In fact, 胜 and the surrounding characters form a new valid word 求胜欲 (desire to win), rather than the intended word 求生欲 (desire to survive).
+## Related Works
 
-求生欲 원래 의도했던 단어지만, 求胜欲 이것도 새로운 단어라고 함
-즉, 추론이 필요하다는?
+1. Zhang et al. (2015)은 pipline으로 구성된 모델을 제안했습니다.  
 
-Zhang et al. (2015)
-- unified frame- work for CSC: error detection, candidate generation, and final candidate selection using traditional machine learning.
+  - error detection
+  - candidate generation
+  - final candidate selection using traditional machine learning.
 
-Wang et al. (2019)
-- Seq2Seq model with copy mechanism which transforms an input sentence into a new sentence with spelling errors corrected.
+2. Wang et al. (2019)은 Seq2Seq을 활용한 모델을 제안했습니다.  
 
-Hong et al. (2019)
-- a character-level BERT
-- w/ spelling errors are generated using a large confusion table.
-- We hypothesize that this might be due to the way of pre-training BERT with mask language modeling in which only about 15% of the characters in the text are masked, and thus it only learns the distribution of masked tokens and tends to choose not to make any correction. 
->> 15% masked로 correction을 잘 못 고를 수 있다는 점, BERT의 한계?
+  - Seq2Seq model with copy mechanism which transforms an input sentence into a new sentence with spelling errors corrected.
 
-Soft-Masked BERT
-- a detection network: similar to solely using BERT.
-- a correction net- work based on BERT.: Bi-GRU network 
-- The soft-masked embedding at each position is then inputted into the correction network. The correction network conducts error correction using BERT. 
+3. Hong et al. (2019)은 character-level BERT를 활용한 모델을 제안했습니다.  
 
-The contributions of this work
-(1) proposal of the novel neural architecture Soft-Masked BERT for the CSC problem
-(2) empirical verifica- tion of the effectiveness of Soft-Masked BERT.
-
-
-Soft-Masked BERT
-a detection network based on Bi-GRU and a correction network based on BERT.
+  - pre-trained BERT에 spell error가 포함된 데이터로 fine-tunned 후, 모델이 정타를 예측
+  - BERT가 언어를 이해하는 능력이 있기에 강력한 방법임
 
 
+본 논문에서는 BERT를 활용한 모델의 성능이 더 향상될 수 있다고 합니다.  
+error detection이 충분히 높지 않아, error를 더 찾을 수 있다면 right correction을 더 만들 수 있다고 합니다.  
+이런 부분은 pre-training BERT에서 15%만 masked되어, masked tokens 분포의 일부만 배우고, 교정하지 않는 경우가 있습니다.  
+이러한 현상은 spelling error correction과 같은 task에서 BERT를 사용할 때 나타날 수 있는 근본적인 과제라고 합니다.  
+
+## Soft-Masked BERT(맛보기)
+
+본 논문에서는 Soft-Masked BERT를 제안합니다. 이 모델은 2개의 network로 구성되어 있습니다.  
+
+- a detection network: Bi-GRU network, predicts the probability that the character is an error at each position. 
+- a correction network: similar to solely using BERT.
+
+## Contribuition
+
+1. proposal of the novel neural architecture Soft-Masked BERT for the CSC problem
+2. empirical verification of the effectiveness of Soft-Masked BERT.
+
+## Our Approach
+
+### Problem and Motivation
 
 
 
-### references
+## References
 - [bytedance](https://ailab.bytedance.com/)
