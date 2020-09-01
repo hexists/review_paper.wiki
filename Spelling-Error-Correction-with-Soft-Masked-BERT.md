@@ -96,9 +96,9 @@ CSC의 SOTA는 BERT를 활용하는데, 본 연구에서는 이 성능이 더 �
 
 ### Detection Network
 
-sequential binary labeling model
+**sequential binary labeling model**
 - input: the sequence of embeddings E = (e1, e2, ···, en), where ei denotes the embedding of character xi
-  - ei: sum of the word embedding, position embedding, segment embedding of the character
+  - ei: sum of the **word** embedding, **position** embedding, **segment** embedding of the character
 - output: sequence of labels G = (g1,g2, ···, gn), where gi denotes the label of the i character
   - 1 means: incorrect
   - 0 means: correct
@@ -115,7 +115,7 @@ wd, bd: parameters
 
 ![Fig2_4](https://github.com/hexists/review_paper/blob/master/imgs/SMBERT_notation2_4.png)
 
-soft masking e′i  
+#### soft masking e′i  
 ![Fig5](https://github.com/hexists/review_paper/blob/master/imgs/SMBERT_notation5.png)
 
 ei: input embedding  
@@ -126,26 +126,26 @@ error is high, close to emask
 
 sequential multi-class labeling model based on BERT
 
-input: sequence of soft-masked embeddings E′ = (e′1, e′2, ···, e′n)
-output: sequence of characters Y =(y1, y2, ···, yn)
+input: sequence of soft-masked embeddings E′ = (e′1, e′2, ···, e′n)  
+output: sequence of characters Y =(y1, y2, ···, yn)  
 
-BERT consists of a stack of 12 identical blocks taking the entire sequence as input.  
+전체 sequence를 입력으로 하는 12층으로 구성된 BERT 사용  
+(BERT consists of a stack of 12 identical blocks taking the entire sequence as input.)  
 
 ![Fig6_8](https://github.com/hexists/review_paper/blob/master/imgs/SMBERT_notation6_8.png)
 
-Q, K, V: same matrices, input sequences or output of the previous block
-MultiHead: multi-head self-attention
-Attention: self-attention
-FNN: feed-forward network
-WO, WiQ, WiK, WiV , W1, W2, b1, b2: parameters
-the sequence of hidden states at the final layer of BERT: Hc = (hc1,hc2,··· ,hcn)
+Q, K, V: same matrices, input sequences or output of the previous block  
+MultiHead: multi-head self-attention  
+Attention: self-attention  
+FNN: feed-forward network  
+WO, WiQ, WiK, WiV , W1, W2, b1, b2: parameters  
+the sequence of hidden states at the final layer of BERT: Hc = (hc1,hc2,··· ,hcn)  
 
-For each character of the sequence, the probabil- ity of error correction is defined as  
+sequence의 각 문자에 대한 에러 교정 확률  
 ![Fig9](https://github.com/hexists/review_paper/blob/master/imgs/SMBERT_notation9.png)
 
-hi denotes the hidden state, W and b are parameters. 
-Here the hidden state hi is obtained by linear combination with the residual connection,
-
+hi denotes the hidden state, W and b are parameters.  
+hi에는 residual connection이 포함되어 있음(linear combination)  
 ![Fig10](https://github.com/hexists/review_paper/blob/master/imgs/SMBERT_notation10.png)
 
 ### Learning
@@ -153,18 +153,16 @@ Here the hidden state hi is obtained by linear combination with the residual con
 pre-trained BERT + training(origin sequence to corrected sequence)  
 {(X1,Y1),(X2,Y2),...,(XN,YN)}
 
-way to create the training data
-repeatedly generate a sequence Xi containing errors given a sequence Yi without an error, using a confusion table, where i = 1, 2, ···, N.
+#### 학습 데이터 생성 방법  
+오류가 없는 Yi에 대해 반복적으로 오류가 포함된 sequence Xi 생성(confusion table 사용, i = 1, 2, ···, N)  
 
-objective function
-
+**objective function**  
 ![Fig11_12](https://github.com/hexists/review_paper/blob/master/imgs/SMBERT_notation11_12.png)
 
 Ld: for training of the detection network
 Lc: for training of the correction network
 
 The two functions are linearly combined as the overall objective in learning.
-
 ![Fig13](https://github.com/hexists/review_paper/blob/master/imgs/SMBERT_notation13.png)
 
 
@@ -172,67 +170,76 @@ The two functions are linearly combined as the overall objective in learning.
 
 ### Datasets
 
-SIGHAN dataset 사용: small dataset, 1,100 texts and 461 types of errors (characters)  
+**SIGHAN dataset 사용**: small dataset, 1,100 texts and 461 types of errors (characters)  
 추가로, News Title에서 추출한 데이터 생성, The dataset contains 15,730 texts. There are 5,423 texts containing er- rors, in 3,441 types.  
 
-automatically generate a dataset, 500만 뉴스 타이틀 수집 후 동음에 대한 confusion matrix 생성, 텍스트의 15%를 다른 문자로 교체해서 오류 생성(80%는 동음이 있는 문자, 20%는 임의의 문자)  
-중국어 오류의 80%는 homophonous characters의 오류이기 때문에
+automatically generate a dataset, 500만 뉴스 타이틀 수집 후 동음에 대한 confusion matrix 생성,  
+텍스트의 15%를 다른 문자로 교체해서 오류 생성(80%는 동음이 있는 문자, 20%는 임의의 문자)  
+(중국어 오류의 80%는 homophonous characters의 오류이기 때문에)  
 
 ### Baselines
 
-NTOU is a method of using an n-gram model and a rule-based classifier  
-NCTU-NTUT is a method of utilizing word vec- tors and conditional random field   
-HanSpeller++ is an unified framework em- ploying a hidden Markov model to generate can- didates and a filter to re-rank candidates  
-Hybrid uses a BiLSTM-based model trained on a generated dataset  
-Confusionset is a Seq2Seq model consisting of a pointer network and copy mechanism  
-FASPell adopts a Seq2Seq model for CSC employing BERT as a denoising auto- encoder and a decoder  
-BERT- Pretrain is the method of using a pre-trained BERT  
-BERT-Finetune is the method of using a fine-tuned BERT  
+- NTOU: n-gram model and a rule-based classifier  
+- NCTU-NTUT: word vec- tors and conditional random field   
+- HanSpeller++: hidden Markov model to generate candidates and a filter to rerank candidates  
+- Hybrid: BiLSTM-based model trained on a generated dataset  
+- Confusionset: Seq2Seq model consisting of a pointer network and copy mechanism  
+- FASPell: Seq2Seq model for CSC employing BERT as a denoising auto-encoder and a decoder BERT-Pretrain is the method of using a pre-trained BERT  
+- BERT-Finetune: fine-tuned BERT  
 
 ### Experiment Setting
 
-We evaluated the accuracy of a method in both detection and correction.  
-correction is more difficult than detection  
+**detection과 correction의 accuracy를 평가**  
+correction이 detection 보다 더 어려움  
 
-The pre-trained BERT model utilized in the experiments is the one provided at https://github.com/huggingface/transformers.
-we first fine-tuned the model with the 5 million training examples and then contin- ued the fine-tuning with the training examples in SIGHAN. 
+참고, [실험에 사용한 pre-trained BERT model](https://github.com/huggingface/transformers)  
+500만개의 학습 데이터를 이용해서 모델을 fine-tuning하고, SIGHAN 학습 데이터를 이용해서 다시 fine-tuning함  
 
 ### Main Results
 
 ![Table2](https://github.com/hexists/review_paper/blob/master/imgs/SMBERT_Table2.png)
 
-Particularly, on News Title, Soft-Masked BERT performs much better than the baselines in terms of all measures.  
-The best results for recall of correction level on the News Title dataset are greater than 54%, which means more than 54% errors will be found and correction level precision are better than 55%.  
+- News Title에서 Soft-Masked BERT 좋은 성능  
+- News Title에서 correction level의 recall 중 best results는 54% 향상됐는데, 이는 54%의 오류를 더 찾아낸다는 의미  
+- 또한, correction level precision은 55% 향상됨  
 
-HanSpeller++ achieves the highest precision on SIGHAN, apparently because it can eliminate false detections with its large number of manually- crafted rules and features. the method has high cost in development and may also have difficulties in generalization and adaptation.
+- HanSpeller++은 highest precision on SIGHAN  
+- 수작업으로 생성된 규칙과 feature들로 false detections 잘 제거하기 때문임  
+- 이 방법은 많은 비용이 필요하고, 일반화하거나 다른 도메인에 적용하기 어려움  
 
-BERT-Pretrain performs fairly poorly. The re- sults indicate that BERT without fine-tuning (i.e., BERT-Pretrain) would not work 
-
-The results suggest that error detection is important for the utilization of BERT in CSC and soft masking is really an effective means.
+- BERT-Pretrain의 성능이 좋지 않은데, fine-tuning없이 사용하는 BERT는 잘 동작하지 않음  
+- 이 결과를 보면, error detection은 CSC에서 BERT 활용할 때 중요한 부분이고, soft masking은 실제로 효과적인 점을 알 수 있음  
 
 ### Effect of Hyper Parameter
 
 ![Table3](https://github.com/hexists/review_paper/blob/master/imgs/SMBERT_Table3.png)
 
-the more train- ing data is utilized the higher performance can be achieved.  
-One can also observe that Soft-Masked BERT is consistently superior to BERT-Finetune.  
+- 학습데이터가 더 많다면, 더 높은 성능을 기대할 수 있음  
+- Soft-Masked BERT는 BERT-Finetune 보다 성능이 모두 뛰어남  
 
 ![Table5](https://github.com/hexists/review_paper/blob/master/imgs/SMBERT_Table5.png)
 
-A larger λ value means a higher weight on error correction.  
-The highest F1 score is obtained when λ is 0.8. That means that a good compromise between detection and correction is reached.  
+- λ value가 큰 경우는 error correction에서 higher weight를 의미함  
+- The highest F1 score은 λ=0.8인 경우임  
 
 ### Ablation Study
 
 ![Table4](https://github.com/hexists/review_paper/blob/master/imgs/SMBERT_Table4.png)
 
-We can see that all the major components of Soft-Masked BERT are necessary for achieving high performance.
+- Soft-Masked BERT에서 중요한 요소들을 확인 할 수 있음  
+- Soft-Masked BERT-R: residual connection 제거  
+- Hard-Masked BERT: detection network에서 전달된 에러 확률이 임계값을 초과(0.95, 0.9, 07)  
+- Rand-Masked BERT: 에러 확률이 랜덤  
+- BERT-Finetune + Force: upper bound, 오류가 있는 위치에서만 예측하도록 함  
+- **여전히 성능향상 할 부분이 많음을 알 수 있음**  
+
 
 ### Discussions
 
-We observed that Soft-Masked BERT is able to make more effective use of global context informa- tion than BERT-Finetune. 
-
-We also found that there are two major types of errors in almost all methods including Soft-Masked BERT, which affect the performances. For statis- tics of errors, we sampled 100 errors from test set. We found that 67% of errors require strong reason- ing ability, 11% of errors are due to lack of world knowledge, and the remaining 22% of errors have no significant type.
+- Soft-Masked BERT가 BERT-Finetune보다 global context information를 더 효과적으로 사용함을 알 수 있음  
+- 성능에 영향을 미치는 2가지 오류 유형을 발견했음  
+  - 강력한 추론 능력을 필요로 하는 오류(100개의 샘플 중 67%)
+  - 세계 지식 부족으로 인한 오류(100개 샘플 중 11%)
 
 ## References
-- [bytedance](https://ailab.bytedance.com/)
+- [bytedance](https://ailab.bytedance.com/)  
