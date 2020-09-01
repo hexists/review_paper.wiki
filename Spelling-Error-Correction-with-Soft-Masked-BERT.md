@@ -8,68 +8,69 @@ Spelling Error Correction과 관련된 논문을 공유 받아 정리합니다. 
 Spelling Error Correction은 search, OCR, essay scoring 등 많은 NLP Application에서 중요합니다.  
 본 논문에서는 **Chinese spelling error correction (CSC) at character-level**을 다룹니다.  
 Spelling Error Correction은 매우 도전적인 과제인데, human-level language understanding ability를 필요로 하기 때문입니다.  
+
 2개의 도전 과제를 Table1을 통해 살펴봅니다.    
 
 ![Table1](https://github.com/hexists/review_paper/blob/master/imgs/SMBert_table1.png)
 
 1) **world knowledge**  
-   (world knowledge is needed for spelling error correction.)
+  (world knowledge is needed for spelling error correction.)
   첫번째 문장에서 "字(자)"의 오타인 "子(자)"는 사람이라면 world knowledge를 통해 교정할 수 있습니다.  
   ```
   金子塔: golden tower, 金字塔: pyramid
   ```
 
 2) **inference**  
-   (sometimes inference is also required.)
-
-  두번째 문장에서 4번째 글자인 "生(생)"의 오타인 "胜(승)"은 실제로는 "求(胜)欲 (desire to win)"으로 더 많이 쓰이지만, 여기서는 求生欲 (desire to survive)가 맞는 표현입니다.
+   (sometimes inference is also required.)  
+  두번째 문장에서 4번째 글자인 "生(생)"의 오타인 "胜(승)"은 실제로는 "求(胜)欲 (desire to win)"으로 더 많이 쓰이지만, 여기서는 求生欲 (desire to survive)가 맞는 표현입니다.  
   (In fact, 胜 and the surrounding characters form a new valid word 求胜欲 (desire to win), rather than the intended word 求生欲 (desire to survive).)
 
 ## Related Works
 
-1. Zhang et al. (2015)은 pipline으로 구성된 모델을 제안했습니다.  
-
+1. Zhang et al. (2015)은 pipline 모델을 제안했습니다.  
   - error detection
   - candidate generation
   - final candidate selection using traditional machine learning.
 
 2. Wang et al. (2019)은 Seq2Seq을 활용한 모델을 제안했습니다.  
-
   - Seq2Seq model with copy mechanism which transforms an input sentence into a new sentence with spelling errors corrected.
 
 3. Hong et al. (2019)은 character-level BERT를 활용한 모델을 제안했습니다.  
-
   - pre-trained BERT에 spell error가 포함된 데이터로 fine-tunned 후, 모델이 정타를 예측
   - BERT가 언어를 이해하는 능력이 있기에 강력한 방법임
 
 
-본 논문에서는 BERT를 활용한 모델의 성능이 더 향상될 수 있다고 합니다.  
-error detection이 충분히 높지 않아, error를 더 찾을 수 있다면 right correction을 더 만들 수 있다고 합니다.  
-이런 부분은 pre-training BERT에서 15%만 masked되어, masked tokens 분포의 일부만 배우고, 교정하지 않는 경우가 있습니다.  
-이러한 현상은 spelling error correction과 같은 task에서 BERT를 사용할 때 나타날 수 있는 근본적인 과제라고 합니다.  
+본 논문에서는 B**ERT를 활용한 모델의 성능이 더 향상될 수 있다**고 합니다.  
+왜냐하면, error detection이 충분히 높지 않아 error를 더 찾을 수 있다면 right correction을 더 만들 수 있다고 합니다.  
+pre-training BERT에서 15%만 masked되어, masked tokens 분포의 일부만 배우고, 교정하지 않는 경우가 있기 때문이라고 합니다.  
+이러한 현상은 spelling error correction과 같은 task에서 BERT를 사용할 때 나타날 수 있는 **근본적인 과제**라고 합니다.  
 
 ## Soft-Masked BERT(맛보기)
 
-본 논문에서는 Soft-Masked BERT를 제안합니다. 이 모델은 2개의 network로 구성되어 있습니다.  
+본 논문에서는 **Soft-Masked BERT**를 제안합니다. 이 모델은 **2개의 network**로 구성되어 있습니다.  
 
-- a detection network: Bi-GRU network, predicts the probability that the character is an error at each position. 
-- a correction network: similar to solely using BERT.
+- **a detection network**: Bi-GRU network, 각 위치에서의 에러 확률을 예측합니다.  
+  (predicts the probability that the character is an error at each position.)  
+- **a correction network**: similar to solely using BERT.
 
 ## Contributions
 
-1. proposal of the novel neural architecture Soft-Masked BERT for the CSC problem
-2. empirical verification of the effectiveness of Soft-Masked BERT.
+1. CSC 문제 해결을 위한 Soft-Masked BERT 구조 제안
+  (proposal of the novel neural architecture Soft-Masked BERT for the CSC problem)  
+2. Soft-Masked BERT의 효과에 대한 경험적 검증
+  (empirical verification of the effectiveness of Soft-Masked BERT.)  
 
 ## Our Approach
 
 ### Problem and Motivation
 
-n개의 문자 혹은 단어 X가 주어졌을 때, 같은 길이의 Y로 변환하는 문제
+CSC는 n개의 문자 혹은 단어 X가 주어졌을 때, 같은 길이의 Y로 변환하는 문제로 볼 수 있고, 아래와 같은 수식으로 표현할 수 있습니다.  
 
 X = (x1, x2, ···, xn) => Y = (y1, y2, ···, yn)
 
-sequential labeling problem, 아주 적은 수의 문자만 치환되고 대부분은 복사됩니다.  
-error detection에 충분하지 않는 15%만 masked된 pre-training BERT model을 학습하게 됩니다.
+sequential labeling problem을 X=>Y로의 함수라고 볼 때 쉬운 문제일 수 있지만, 아주 적은 수의 문자만 치환되고 대부분은 복사되어야 한다는 점에서 쉽지 않습니다.
+
+CSC의 SOTA는 BERT를 활용하는데, 본 연구에서는 이 성능이 더 향상 될 수 있다고 합니다. 일반적인 BERT based 방법에서는 교정하지 않는 경향이 있습니다. pre-training BERT는 prediction을 위해 15%만 maksed 합니다. 이는 error detection에 충분하지 않습니다. 이 부분이 새로운 모델을 제안하게된 이유입니다.
 
 ### Model
 
@@ -83,15 +84,15 @@ error detection에 충분하지 않는 15%만 masked된 pre-training BERT model�
   - embedding: input sentence => input embedding
   - Detection Network
     - input: sequence of embeddings
-    - output: probabilities of error for sequence of characters
+    - output: probabilities of error for sequence of characters (에러 확률)  
   - Soft Masking
-    - weighted sum of the input embeddings
-    - [MASK] embeddings weighted by the error probabilities
+    - weighted sum of the input embeddings  
+    - [MASK] embeddings weighted by the error probabilities (에러 확률에 따른 [MASK] 임베딩)  
   - Correction Network
     - input: soft-masked embeddings
-    - outputs: the probabilities of error corrections
-    - BERT model whose final layer consists of a softmax function for all characters.
-  - residual connection between the input embeddings and the embeddings at the final layer.
+    - outputs: the probabilities of error corrections (에러 교정 확률)  
+    - BERT model whose final layer consists of a softmax function for all characters. (모든 문자에 대한 softmax 함수로 final layer가 구성된 BERT 모델)
+  - residual connection between the input embeddings and the embeddings at the final layer.   
 
 ### Detection Network
 
