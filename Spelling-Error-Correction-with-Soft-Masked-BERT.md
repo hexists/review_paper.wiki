@@ -243,3 +243,6 @@ correction이 detection 보다 더 어려움
 
 ## References
 - [bytedance](https://ailab.bytedance.com/)  
+
+## Codes
+- [https://github.com/hiyoung123/SoftMaskedBert](https://github.com/hiyoung123/SoftMaskedBert)
